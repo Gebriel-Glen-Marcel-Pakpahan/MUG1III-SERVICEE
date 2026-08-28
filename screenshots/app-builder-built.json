@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "MUG1III",
+      "hasCanvas": false,
+      "bodyTextLen": 2432,
+      "bodyTextHash": "a3e38ad7effb3904c2b74180416bba5cefb9fcf99506ae7dad390babb3ffa656",
+      "bodyTextPrefix": "MUG1III Paket Manfaat Booking Booking WA JASA CLEANING + REPASTA",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "MUG1III",
+      "hasCanvas": false,
+      "bodyTextLen": 2448,
+      "bodyTextHash": "6491a03ac037fa9f77e0cb260b6fca55695b5d7845bf14219a879831fef5a45a",
+      "bodyTextPrefix": "MUG1III Booking WA JASA CLEANING + REPASTA LAPTOP MUG1III Laptop",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

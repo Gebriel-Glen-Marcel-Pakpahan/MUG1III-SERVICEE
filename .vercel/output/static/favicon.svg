@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="7" fill="#090b0c"/>
   <g fill="#6ec9b8">
-    <rect x="4" y="13" width="5" height="15" rx="0.7"/>
-    <rect x="11" y="5" width="5" height="23" rx="0.7" opacity="0.75"/>
-    <rect x="18" y="9" width="5" height="19" rx="0.7"/>
-    <rect x="25" y="15" width="5" height="13" rx="0.7" opacity="0.55"/>
+    <rect x="4" y="13" width="5" height="15" rx="1"/>
+    <rect x="11" y="5" width="5" height="23" rx="1"/>
+    <rect x="18" y="9" width="5" height="19" rx="1"/>
+    <rect x="25" y="16" width="5" height="12" rx="1"/>
   </g>
+  <ellipse cx="13.5" cy="28.2" rx="2.4" ry="1.35" fill="#c47a6a"/>
 </svg>

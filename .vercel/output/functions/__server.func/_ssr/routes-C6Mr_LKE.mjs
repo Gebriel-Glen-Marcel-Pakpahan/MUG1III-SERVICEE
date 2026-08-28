@@ -7,7 +7,7 @@ import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs"
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { t as create } from "../_libs/zustand.mjs";
 import { t as Slot } from "../_libs/radix-ui__react-slot.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DyWZJP_9.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-C6Mr_LKE.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var BRAND = "MUG1III";
@@ -129,38 +129,41 @@ function cn(...inputs) {
 function useInView(opts) {
 	const ref = (0, import_react.useRef)(null);
 	const [inView, setInView] = (0, import_react.useState)(false);
+	const [ready, setReady] = (0, import_react.useState)(false);
 	const threshold = opts?.threshold ?? .2;
 	const rootMargin = opts?.rootMargin ?? "0px 0px -8% 0px";
 	(0, import_react.useEffect)(() => {
 		const node = ref.current;
-		if (!node || inView) return;
+		if (!node) {
+			setReady(true);
+			return;
+		}
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {
 				setInView(true);
 				observer.disconnect();
 			}
+			setReady(true);
 		}, {
 			threshold,
 			rootMargin
 		});
 		observer.observe(node);
 		return () => observer.disconnect();
-	}, [
-		inView,
-		threshold,
-		rootMargin
-	]);
+	}, [threshold, rootMargin]);
 	return {
 		ref,
-		inView
+		inView,
+		ready,
+		shown: !ready || inView
 	};
 }
 function Reveal({ children, className, delay = 0 }) {
-	const { ref, inView } = useInView();
+	const { ref, shown } = useInView();
 	const style = delay ? { transitionDelay: `${delay}ms` } : void 0;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		ref,
-		className: cn("reveal", inView && "is-in", className),
+		className: cn("reveal", shown && "is-in", className),
 		style,
 		children
 	});
@@ -187,7 +190,7 @@ var ICONS = [
 	Shield
 ];
 function Benefits() {
-	const { ref: railRef, inView: railIn } = useInView({ threshold: .25 });
+	const { ref: railRef, shown: railIn } = useInView({ threshold: .25 });
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 		id: "manfaat",
 		className: "scroll-mt-14 border-b border-border",
@@ -234,7 +237,7 @@ function Benefits() {
 					ref: railRef,
 					className: "relative mt-12",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: cn("rail-line pointer-events-none absolute top-5 right-8 left-8 hidden h-px bg-border lg:block", railIn && "is-in"),
+						className: cn("rail-line pointer-events-none absolute top-4 right-6 left-6 hidden h-px bg-border lg:block", railIn && "is-in"),
 						"aria-hidden": "true"
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
 						className: "grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8",
@@ -242,7 +245,7 @@ function Benefits() {
 							delay: 120 + i * 90,
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-display text-3xl leading-none text-primary",
+									className: "relative z-10 w-fit bg-bg pe-3 font-display text-3xl leading-none text-primary",
 									children: step.n
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -305,6 +308,7 @@ function Button({ className, variant, size, asChild = false, ...props }) {
 function Input({ className, type = "text", ...props }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 		type,
+		suppressHydrationWarning: true,
 		className: cn("h-11 w-full rounded-md bg-bg px-3 text-sm text-fg shadow-border outline-none transition-[box-shadow,background-color] duration-quick ease-out placeholder:text-subtle focus:shadow-[0_0_0_1px_var(--color-primary),0_0_0_4px_color-mix(in_oklab,var(--color-primary)_28%,transparent)] disabled:opacity-50", className),
 		...props
 	});
@@ -476,7 +480,8 @@ function Booking() {
 												value: pkg.id,
 												checked: selected,
 												onChange: () => setPackageId(pkg.id),
-												className: "sr-only"
+												className: "sr-only",
+												suppressHydrationWarning: true
 											}),
 											pkg.name
 										]
@@ -715,7 +720,7 @@ function Hero() {
 					className: "flex flex-col gap-5",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "stagger-in kicker",
+							className: "stagger-in kicker sm:whitespace-nowrap",
 							children: "Jasa cleaning + repasta laptop"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
